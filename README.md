@@ -1,3 +1,17 @@
+# OS_MEM_12 — Mô phỏng Segmentation và Địa chỉ Logic
+
+Ứng dụng Desktop GUI mô phỏng cơ chế **Phân đoạn bộ nhớ (Segmentation)**, dịch địa chỉ logic sang địa chỉ vật lý qua 4 chốt chặn MMU, phát hiện **Segmentation Fault** và trực quan hóa bảo vệ vùng nhớ.
+
+## 1. Kiến trúc & Công nghệ
+
+* **Ngôn ngữ:** Python 3.11+
+* **Giao diện Desktop:** PySide6 (Event-driven Desktop GUI)
+* **Biểu đồ & Kiểm thử:** Matplotlib, Pytest
+* **Kiến trúc MVC tách lớp:**
+  * `source/core/` (**Model / Core Engine**): Thuần logic thuật toán MMU, đọc/kiểm tra/xuất CSV, phát hiện chồng lấn và benchmark. **Không import bất kỳ thư viện GUI nào.**
+  * `source/gui/` (**View + Controller**): Hiển thị đường ống dịch địa chỉ từng bước, bản đồ RAM vật lý, thống kê lỗi và điều phối tác vụ nền (`worker.py`).
+
+## 2. Cấu trúc Repository
 ```
 OS_MEM_12_Segmentation/
 ├── README.md                          # Hướng dẫn cài đặt, chạy app, đặc tả CSV, lệnh tái lập
