@@ -28,22 +28,22 @@ OS_MEM_12_Segmentation/
 │   │   ├── unit/                      # Test từng hàm: parser, validator, overlap, MMU
 │   │   ├── integration/               # Test trọn luồng CSV -> Core -> Export -> Đối chiếu Oracle
 │   │   └── performance/               # Script chạy benchmark theo nhiều cỡ S và M
-│   └── main.py                        # Điểm khởi chạy ứng dụng GUI
+│   |── main.py                        # Điểm khởi chạy ứng dụng GUI
 |   └── cli.py                         # Điểm khởi chạy dòng lệnh (batch run / auto-test)
 │
 ├── input/
 │   ├── golden/                        # 01_textbook.csv, 02_boundary.csv, 03_precedence.csv, 04_protection_overlap.csv
 │   ├── invalid/                       # empty.csv, header_only.csv, bad_type.csv, negative_limit.csv, dup_seg.csv
 │   └── benchmark/                     # generator.* (sinh kịch bản theo random_seed cố định) + config mẫu
-│       ├── generator.py
+│       ├── generator.py               
 │       ├── configs.json
-│       └── generated/                 # File CSV lớn sinh tự động
+│       └── generated/                 # File CSV lớn sinh tự động (thêm vào file .gitignore ,chỉ giữ lại một file trống hoặc .gitkeep để duy trì cấu trúc thư mục nhằm tránh làm phình to dung lượng repository )
 │
 ├── output/
 │   ├── golden_expected/               # Đáp án tính tay (Oracle) của bộ input/golden/
 │   ├── golden_samples/                #  Mẫu _trace.csv & _summary.csv đã chốt
 │   └── benchmark_results/             # Bảng số liệu đo hiệu năng (.csv) và biểu đồ (.png) đưa vào báo cáo
-│   └── golden_actual/                 # Kết quả sinh lại mỗi lần chạy test/CLI
+│   └── golden_actual/                 # Kết quả sinh lại mỗi lần chạy test/CLI (thêm vào file .gitignore ,chỉ giữ lại một file trống hoặc .gitkeep để duy trì cấu trúc thư mục nhằm tránh làm phình to dung lượng repository )
 │
 └── report/
     ├── docs/                          # Đặc tả Tuần 1, Pseudocode & Flowchart Tuần 2, Test Plan (Markdown)
